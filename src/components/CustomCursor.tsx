@@ -52,12 +52,12 @@ export const CustomCursor: React.FC = () => {
       className="pointer-events-none fixed top-0 left-0 z-50 -translate-x-1/2 -translate-y-1/2 transition-[opacity] duration-200"
     >
       {mode === 'play' ? (
-        <div className="flex items-center gap-1.5 rounded-full bg-[#F5A623] px-3 py-1 font-mono text-[10px] font-semibold tracking-wider text-[#070709] shadow-lg shadow-[#F5A623]/30">
+        <div className="flex items-center gap-1.5 rounded-full bg-[#E84C2B] px-3 py-1 font-mono text-[10px] font-semibold tracking-wider text-white shadow-lg shadow-[#E84C2B]/30">
           <span>PLAY</span>
           <span>▶</span>
         </div>
       ) : (
-        <div className="h-5 w-5 rounded-full border border-[#F5A623]/45 bg-[#F5A623]/5 backdrop-blur-[1px]" />
+        <div className="h-5 w-5 rounded-full border border-[#121318]/35 bg-white/30 backdrop-blur-[1px]" />
       )}
     </div>
   );

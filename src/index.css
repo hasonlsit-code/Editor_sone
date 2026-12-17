@@ -5,81 +5,93 @@
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-obsidian: #070709;
-  --color-charcoal: #0e1016;
-  --color-tungsten: #f5a623;
-  --color-anamorphic: #38bdf8;
-  --color-ivory: #f5f2eb;
-  --color-muted-silver: #9c9991;
+  --color-alabaster: #f7f5f0;
+  --color-paper: #ffffff;
+  --color-stone-soft: #eeebe4;
+  --color-ink: #121318;
+  --color-graphite: #5a5d68;
+  --color-vermilion: #e84c2b;
+  --color-cobalt: #2563eb;
 }
 
 @layer base {
   :root {
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   html {
-    background-color: #070709;
-    color: #f5f2eb;
+    background-color: #f7f5f0;
+    color: #121318;
     scroll-behavior: smooth;
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: #070709;
-    color: #f5f2eb;
+    background-color: #f7f5f0;
+    color: #121318;
     overflow-x: hidden;
   }
 
-  /* Custom dark scrollbar */
+  /* Custom light architectural scrollbar */
   ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
   }
   ::-webkit-scrollbar-track {
-    background: #070709;
+    background: #eeebe4;
   }
   ::-webkit-scrollbar-thumb {
-    background: #232632;
+    background: #c7c2b8;
     border-radius: 9999px;
-    border: 2px solid #070709;
+    border: 2px solid #eeebe4;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #f5a623;
+    background: #e84c2b;
   }
 }
 
-/* Subtle organic cinema film grain */
-.cinema-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.9'/%3E%3C/svg%3E");
-  opacity: 0.032;
-  mix-blend-mode: overlay;
+/* Subtle tactile editorial paper grain */
+.studio-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.7'/%3E%3C/svg%3E");
+  opacity: 0.028;
+  mix-blend-mode: multiply;
   pointer-events: none;
 }
 
-/* Editorial cinema glass surface */
-.cinema-glass {
+/* Luminous frosted porcelain glass card */
+.studio-glass {
   background: linear-gradient(
     145deg,
-    rgba(20, 23, 32, 0.72) 0%,
-    rgba(10, 11, 16, 0.86) 100%
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(250, 248, 244, 0.78) 100%
   );
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(18, 19, 24, 0.08);
   box-shadow:
-    0 24px 60px -20px rgba(0, 0, 0, 0.85),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+    0 24px 60px -24px rgba(18, 19, 24, 0.12),
+    0 2px 8px -2px rgba(18, 19, 24, 0.05),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
 }
 
-.cinema-glass-soft {
-  background: rgba(14, 16, 22, 0.62);
+.studio-glass-soft {
+  background: rgba(255, 255, 255, 0.72);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(18, 19, 24, 0.09);
+  box-shadow: 0 10px 30px -16px rgba(18, 19, 24, 0.12);
 }
 
-/* Viewfinder reticle corner brackets */
+/* Hide native scrollbar on custom horizontal filmstrip scroller */
+.filmstrip-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.filmstrip-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Viewfinder corner brackets in warm vermilion */
 .viewfinder-corners {
   position: relative;
 }
@@ -89,24 +101,24 @@
   position: absolute;
   width: 14px;
   height: 14px;
-  border-color: rgba(245, 166, 35, 0.55);
+  border-color: rgba(232, 76, 43, 0.55);
   pointer-events: none;
   transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .viewfinder-corners::before {
-  top: 10px;
-  left: 10px;
+  top: 12px;
+  left: 12px;
   border-top-width: 1.5px;
   border-left-width: 1.5px;
 }
 .viewfinder-corners::after {
-  bottom: 10px;
-  right: 10px;
+  bottom: 12px;
+  right: 12px;
   border-bottom-width: 1.5px;
   border-right-width: 1.5px;
 }
 
-/* Marquee seamless keyframe animations */
+/* Marquee seamless animations */
 @keyframes marquee-scroll {
   0% {
     transform: translate3d(0, 0, 0);
@@ -116,34 +128,18 @@
   }
 }
 
-@keyframes marquee-scroll-reverse {
-  0% {
-    transform: translate3d(-50%, 0, 0);
-  }
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-}
-
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marquee-scroll 34s linear infinite;
+  animation: marquee-scroll 32s linear infinite;
 }
 
-.animate-marquee-reverse {
-  display: flex;
-  width: max-content;
-  animation: marquee-scroll-reverse 38s linear infinite;
-}
-
-.marquee-wrapper:hover .animate-marquee,
-.marquee-wrapper:hover .animate-marquee-reverse {
+.marquee-wrapper:hover .animate-marquee {
   animation-play-state: paused;
 }
 
 /* Shimmer loading skeleton for Drive video iframe */
-@keyframes cinema-shimmer {
+@keyframes studio-shimmer {
   0% {
     background-position: -200% 0;
   }
@@ -152,23 +148,65 @@
   }
 }
 
-.cinema-skeleton {
+.studio-skeleton {
   background: linear-gradient(
     90deg,
-    rgba(18, 20, 28, 0.95) 25%,
-    rgba(34, 38, 52, 0.95) 50%,
-    rgba(18, 20, 28, 0.95) 75%
+    rgba(24, 26, 34, 0.94) 25%,
+    rgba(42, 46, 58, 0.94) 50%,
+    rgba(24, 26, 34, 0.94) 75%
   );
   background-size: 200% 100%;
-  animation: cinema-shimmer 1.8s ease-in-out infinite;
+  animation: studio-shimmer 1.8s ease-in-out infinite;
 }
 
-/* Fallback CSS aurora backdrop when WebGL is unavailable or reduced-motion is set */
-.aurora-fallback {
+/* Bright sunlit aurora fallback */
+.aurora-light-fallback {
   background:
-    radial-gradient(45% 55% at 72% 38%, rgba(245, 166, 35, 0.14), transparent 65%),
-    radial-gradient(40% 50% at 24% 72%, rgba(56, 189, 248, 0.1), transparent 65%),
-    #070709;
+    radial-gradient(48% 58% at 76% 36%, rgba(253, 186, 116, 0.38), transparent 66%),
+    radial-gradient(44% 52% at 22% 72%, rgba(147, 197, 253, 0.34), transparent 65%),
+    radial-gradient(36% 42% at 62% 78%, rgba(254, 202, 202, 0.28), transparent 60%),
+    #f7f5f0;
+}
+
+/* Custom studio range scrubber */
+input[type="range"].cinema-scrubber {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"].cinema-scrubber::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(18, 19, 24, 0.12);
+}
+input[type="range"].cinema-scrubber::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 44px;
+  height: 12px;
+  margin-top: -4px;
+  border-radius: 9999px;
+  background: #e84c2b;
+  box-shadow: 0 2px 10px rgba(232, 76, 43, 0.35);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+input[type="range"].cinema-scrubber:hover::-webkit-slider-thumb {
+  transform: scaleX(1.08);
+  background: #d43d1d;
+}
+input[type="range"].cinema-scrubber::-moz-range-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(18, 19, 24, 0.12);
+}
+input[type="range"].cinema-scrubber::-moz-range-thumb {
+  width: 44px;
+  height: 12px;
+  border: 0;
+  border-radius: 9999px;
+  background: #e84c2b;
+  box-shadow: 0 2px 10px rgba(232, 76, 43, 0.35);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -176,8 +214,7 @@
     scroll-behavior: auto;
   }
   .animate-marquee,
-  .animate-marquee-reverse,
-  .cinema-skeleton {
+  .studio-skeleton {
     animation: none;
   }
 }
